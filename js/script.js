@@ -1,77 +1,91 @@
-/* cspell:ignore kenburns */
+// 横手市 最新情報ポータル スクリプト（ES6+ / jQuery / VEGAS）
+"use strict";
+
 document.addEventListener("DOMContentLoaded", () => {
-  const body = document.body;
-  const tocLinks = Array.from(document.querySelectorAll('#toc a[href^="#"]'));
-  const backToTop = document.getElementById("back-to-top");
-  const revealBlocks = Array.from(document.querySelectorAll(".content-block, .topic-card, .section-shell"));
-  const topicSearch = document.getElementById("topic-search");
-  const topicCards = Array.from(document.querySelectorAll(".topic-card"));
+  // VEGASスライダー（data-slides 属性のJSON配列から初期化）
+  const hero = document.querySelector("header.hero");
+  if (hero && window.jQuery && jQuery.fn.vegas) {
+    let slides = [];
+    try {
+      slides = JSON.parse(hero.dataset.slides || "[]");
+    } catch (error) {
+      slides = [];
+    }
+    if (slides.length > 0) {
+      jQuery(hero).vegas({
+        slides: slides.map((src) => ({ src })),
+        delay: 6000,
+        transition: "fade",
+        transitionDuration: 1600,
+        animation: "kenburns",
+        animationDuration: 9000,
+        cover: true,
+        timer: false
+      });
+    }
+  }
 
-  body.classList.add("js-ready");
+  // ヘッダーメニューの背景切り替え
+  const globalNav = document.querySelector(".global-nav");
+  const onScrollNav = () => {
+    if (globalNav) {
+      globalNav.classList.toggle("scrolled", window.scrollY > 40);
+    }
+  };
+  window.addEventListener("scroll", onScrollNav, { passive: true });
+  onScrollNav();
 
-  // VEGASスライダーの初期化
-  $('#main-header').vegas({
-    slides: [
-      { src: 'img/header1.jpg' },
-      { src: 'img/header2.jpg' },
-      { src: 'img/header3.jpg' },
-      { src: 'img/header4.jpg' }
-    ],
-    transition: 'fade',
-    animation: 'kenburns',
-    delay: 7000,
-    overlay: 'https://cdnjs.cloudflare.com/ajax/libs/vegas/2.5.4/overlays/01.png'
-  });
-
-  // 検索・フィルタリング機能
-  if (topicSearch) {
-    topicSearch.addEventListener("input", (e) => {
-      const term = e.target.value.toLowerCase();
-      topicCards.forEach(card => {
-        const text = card.textContent.toLowerCase();
-        if (text.includes(term)) {
-          card.style.display = "grid";
-          card.classList.add("is-visible");
-        } else {
-          card.style.display = "none";
-        }
+  // ハンバーガーメニュー（スマホ用サイドメニュー開閉）
+  const hamburger = document.getElementById("hamburger");
+  const tocSide = document.getElementById("toc-side");
+  if (hamburger && tocSide) {
+    hamburger.addEventListener("click", () => {
+      const open = tocSide.classList.toggle("open");
+      hamburger.setAttribute("aria-expanded", String(open));
+      hamburger.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
+    });
+    tocSide.querySelectorAll("a").forEach((anchor) => {
+      anchor.addEventListener("click", () => {
+        tocSide.classList.remove("open");
+        hamburger.setAttribute("aria-expanded", "false");
+        hamburger.setAttribute("aria-label", "メニューを開く");
       });
     });
   }
 
-  // スクロールに応じた表示制御 (Intersection Observer)
-  if ("IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
-
-    revealBlocks.forEach(block => revealObserver.observe(block));
-  } else {
-    revealBlocks.forEach(block => block.classList.add("is-visible"));
-  }
-
-  // TOCのハイライト制御
-  const updateActiveTocLink = () => {
-    const focusLine = window.scrollY + 100;
-    let activeId = "";
-    
-    const sections = tocLinks.map(link => document.querySelector(link.getAttribute("href"))).filter(Boolean);
-    sections.forEach(section => {
-      if (section.offsetTop <= focusLine) {
-        activeId = section.id;
+  // スクロールでセクションを表示＋目次の現在位置を強調
+  const sections = document.querySelectorAll("section.topic");
+  const tocAnchors = document.querySelectorAll("aside.toc-side a[href^='#']");
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        tocAnchors.forEach((anchor) => {
+          anchor.classList.toggle(
+            "active",
+            anchor.getAttribute("href") === "#" + entry.target.id
+          );
+        });
       }
     });
+  }, { rootMargin: "-30% 0px -55% 0px" });
+  sections.forEach((section) => observer.observe(section));
 
-    tocLinks.forEach(link => {
-      link.classList.toggle("active", link.getAttribute("href") === "#" + activeId);
+  // 読了プログレスバーと「上へ戻る」ボタン
+  const progress = document.getElementById("progress");
+  const toTop = document.getElementById("to-top");
+  window.addEventListener("scroll", () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (progress) {
+      progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+    }
+    if (toTop) {
+      toTop.style.display = window.scrollY > 600 ? "block" : "none";
+    }
+  }, { passive: true });
+  if (toTop) {
+    toTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
-  };
-
-  window.addEventListener("scroll", () => { updateActiveTocLink(); const btt = document.getElementById("back-to-top"); if (btt) btt.classList.toggle("visible", window.scrollY > 420); }, { passive: true });
-  updateActiveTocLink();
+  }
 });
