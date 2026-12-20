@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURELIA GYM | 究極のラグジュアリー・スポーツジム</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel (Luxury Serif) & Noto Sans JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="antialiased selection:bg-[#d4af37] selection:text-black">
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-md border-b border-[#d4af37]/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#" class="flex items-center space-x-3">
+                    <i class="fa-solid fa-crown text-[#d4af37] text-2xl"></i>
+                <div class="hidden md:flex items-center space-x-6 lg:space-x-8 text-xs lg:text-sm tracking-widest uppercase">
+                    <a href="#facilities" class="text-[#d4af37] hover:text-white transition">Facilities</a>
+                    <a href="#programs" class="text-[#d4af37] hover:text-white transition">Programs</a>
+                    <a href="#gallery" class="text-[#d4af37] hover:text-white transition">Gallery</a>
+                    <a href="#services" class="text-[#d4af37] hover:text-white transition">Services</a>
+                    <a href="#posing" class="text-[#d4af37] hover:text-white transition">Posing</a>
+                    <a href="#sequential-showcase" class="text-[#d4af37] hover:text-white transition">Journey</a>
+                    <a href="#access" class="text-[#d4af37] hover:text-white transition">Access</a>
+                    <a href="#contact" class="px-5 py-2 border border-[#d4af37] text-[#d4af37] hover:bg-[#d4af37] hover:text-black transition font-semibold rounded-sm">入会案内</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- =================================================================
+         HEADER: 16:9 (1920x1080) with 5 Unique Images & VEGAS Slider Effect
+         Recommended local filenames:
+           IMG/h01.jpg, IMG/h02.jpg, IMG/h03.jpg, IMG/h04.jpg, IMG/h05.jpg
+         ================================================================= -->
+    <header class="vegas-header mt-20">
+        <!-- Slides injected and controlled via JS -->
+        <div id="vegas-slides-container"></div>
+        
+        <!-- Overlay -->
+        <div class="vegas-overlay"></div>
+
+        <!-- Centered Gold Title -->
+        <div class="relative z-10 h-full flex flex-col items-center justify-center text-center px-4">
+            <p class="font-luxury text-[#d4af37] tracking-[0.4em] text-sm sm:text-base md:text-lg mb-4 uppercase drop-shadow-lg">
+                The Ultimate Luxury Fitness Sanctuary
+            </p>
+            <h1 class="font-luxury text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-wider text-gold-gradient mb-6 leading-tight">
+                SCULPT YOUR<br>LEGACY
+            </h1>
+            <p class="max-w-2xl text-gray-200 text-sm sm:text-base md:text-lg font-light tracking-wide mb-10 drop-shadow-md">
+                北九州・小倉の頂に佇む、完全会員制ラグジュアリースポーツジム。<br class="hidden sm:inline">
+                世界最高峰のマシンと専属パーソナルトレーナーが、あなたの肉体を芸術へと昇華させます。
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4">
+                <a href="#contact" class="px-8 py-4 bg-gold-gradient text-black font-bold tracking-widest uppercase text-sm rounded-sm hover:opacity-90 transition shadow-[0_0_25px_rgba(212,175,55,0.4)]">
+                    無料カウンセリング予約
+                </a>
+                <a href="#facilities" class="px-8 py-4 border border-[#d4af37] text-[#d4af37] font-bold tracking-widest uppercase text-sm rounded-sm hover:bg-[#d4af37]/10 transition">
+                    施設を見る
+                </a>
+            </div>
+        </div>
+
+        <!-- Slider Controls / Dots -->
+        <div id="vegas-dots" class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex space-x-3"></div>
+    </header>
+
+    <!-- =================================================================
+         SECTION 1: FACILITIES (4:3 / 1200x900)
+         Local filenames: IMG/f01.jpg, IMG/f02.jpg, IMG/f03.jpg
+         ================================================================= -->
+    <section id="facilities" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <span class="font-luxury text-[#d4af37] tracking-[0.3em] text-xs uppercase">World-Class Equipment</span>
+            <h2 class="font-luxury text-3xl sm:text-5xl font-bold text-gold-gradient mt-2">FACILITIES</h2>
+            <div class="w-24 h-px bg-[#d4af37] mx-auto mt-6"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+            <!-- Card 1 -->
+            <div class="gym-card group bg-[#141414] border border-[#d4af37]/20 rounded-sm overflow-hidden shadow-2xl">
+                <div class="gym-card-img-wrap">
+                    <img src="IMG/f01.jpg" data-fallback="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&h=900&q=90" 
+                         
+                         alt="ウェイトトレーニングエリア" class="gym-card-img">
+                </div>
+                <div class="p-6">
+                    <h3 class="font-luxury text-xl text-[#d4af37] font-bold mb-2">Free Weight Arena</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        最大100kgまでのカスタムダンベルと競技用パワーラックを完備。重厚な空間で限界を超えるトレーニングを。
+                    </p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="gym-card group bg-[#141414] border border-[#d4af37]/20 rounded-sm overflow-hidden shadow-2xl">
+                <div class="gym-card-img-wrap">
+                    <img src="IMG/f02.jpg" data-fallback="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1200&h=900&q=90" 
+                         
+                         alt="パーソナルトレーニング" class="gym-card-img">
+                </div>
+                <div class="p-6">
+                    <h3 class="font-luxury text-xl text-[#d4af37] font-bold mb-2">Private Suite</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        完全個室のプライベートトレーニングルーム。周囲の目を気にせず、専属トレーナーと1対1で理想の体型を追求。
+                    </p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="gym-card group bg-[#141414] border border-[#d4af37]/20 rounded-sm overflow-hidden shadow-2xl">
+                <div class="gym-card-img-wrap">
+                    <img src="IMG/f03.jpg" data-fallback="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=1200&h=900&q=90" 
+                         
+                         alt="カーディオマシンエリア" class="gym-card-img">
+                </div>
+                <div class="p-6">
+                    <h3 class="font-luxury text-xl text-[#d4af37] font-bold mb-2">Cardio Deck</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        最新鋭のトレッドミルやエアロバイクを配置。心拍数モニタリングと極上の音響で快適な有酸素運動を実現。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 2: PROGRAMS (4:3 / 1200x900)
+         Local filenames: IMG/p01.jpg, IMG/p02.jpg, IMG/p03.jpg
+         ================================================================= -->
+    <section id="programs" class="py-24 bg-[#0f0f0f] border-y border-[#d4af37]/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="font-luxury text-[#d4af37] tracking-[0.3em] text-xs uppercase">Curated Training</span>
+                <h2 class="font-luxury text-3xl sm:text-5xl font-bold text-gold-gradient mt-2">PROGRAMS</h2>
+                <div class="w-24 h-px bg-[#d4af37] mx-auto mt-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Program 1 -->
+                <div class="gym-card group bg-[#141414] border border-[#d4af37]/20 rounded-sm overflow-hidden">
+                    <div class="gym-card-img-wrap">
+                        <img src="IMG/p01.jpg" data-fallback="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&h=900&q=90" 
+                             
+                             alt="筋肥大・ボディメイク" class="gym-card-img">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-luxury text-xl text-[#d4af37] font-bold mb-2">Hypertrophy & Sculpt</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            科学的根拠に基づく過負荷トレーニングと栄養管理により、最短距離で引き締まった圧倒的なプロポーションへ。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Program 2 -->
+                <div class="gym-card group bg-[#141414] border border-[#d4af37]/20 rounded-sm overflow-hidden">
+                    <div class="gym-card-img-wrap">
+                        <img src="IMG/p02.jpg" data-fallback="https://images.unsplash.com/photo-1549576490-b0b4831ef60a?auto=format&fit=crop&w=1200&h=900&q=90" 
+                             
+                             alt="ヨガ＆モビリティ" class="gym-card-img">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-luxury text-xl text-[#d4af37] font-bold mb-2">Yoga & Mobility</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            関節の可動域を広げ、自律神経を整えるリカバリークラス。深い呼吸とストレッチで心身のバランスを最適化。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Program 3 -->
+                <div class="gym-card group bg-[#141414] border border-[#d4af37]/20 rounded-sm overflow-hidden">
+                    <div class="gym-card-img-wrap">
+                        <img src="IMG/p03.jpg" data-fallback="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1200&h=900&q=90" 
+                             
+                             alt="コンディショニング" class="gym-card-img">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-luxury text-xl text-[#d4af37] font-bold mb-2">Core & Conditioning</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            体幹の強さと持久力を同時に高めるファンクショナルメニュー。日常生活やスポーツのパフォーマンスを劇的に向上。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 3: GALLERY (4:3 / 1200x900)
+         Local filenames: IMG/g01.jpg, IMG/g02.jpg, IMG/g03.jpg, IMG/g04.jpg
+         ================================================================= -->
+    <section id="gallery" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <span class="font-luxury text-[#d4af37] tracking-[0.3em] text-xs uppercase">Atmosphere</span>
+            <h2 class="font-luxury text-3xl sm:text-5xl font-bold text-gold-gradient mt-2">GALLERY</h2>
+            <p class="text-gray-400 text-sm mt-4">※画像にマウスを乗せるとカラーに変化し、ズームインします。</p>
+            <div class="w-24 h-px bg-[#d4af37] mx-auto mt-6"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="gym-card-img-wrap rounded-sm">
+                <img src="IMG/g01.jpg" data-fallback="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1200&h=900&q=90" 
+                      alt="ダンベルトレーニング" class="gym-card-img">
+            </div>
+            <div class="gym-card-img-wrap rounded-sm">
+                <img src="IMG/g02.jpg" data-fallback="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1200&h=900&q=90" 
+                      alt="ワークアウト風景" class="gym-card-img">
+            </div>
+            <div class="gym-card-img-wrap rounded-sm">
+                <img src="IMG/g03.jpg" data-fallback="https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=1200&h=900&q=90" 
+                      alt="バーベルスクワット" class="gym-card-img">
+            </div>
+            <div class="gym-card-img-wrap rounded-sm">
+                <img src="IMG/g04.jpg" data-fallback="https://images.unsplash.com/photo-1593079831268-3381b0db4a77?auto=format&fit=crop&w=1200&h=900&q=90" 
+                      alt="ジム内観" class="gym-card-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         PARALLAX SECTION (Positioned above the Dark Mode Map)
+         Local filename: IMG/par01.jpg
+         ================================================================= -->
+    <section class="parallax-section py-32 sm:py-44 border-t border-[#d4af37]/30 overflow-hidden">
+        <!-- Dark overlay for text contrast -->
+        <div class="absolute inset-0 bg-black/70"></div>
+        <div class="relative z-10 max-w-4xl mx-auto px-4 text-center">
+            <span class="font-luxury text-[#d4af37] tracking-[0.35em] text-xs sm:text-sm uppercase block mb-4">
+                Beyond Your Limits
+            </span>
+            <h2 class="font-luxury text-3xl sm:text-5xl md:text-6xl font-bold text-gold-gradient mb-6 leading-tight">
+                EXPERIENCE THE<br>EXTRAORDINARY
+            </h2>
+            <p class="text-gray-200 text-sm sm:text-base md:text-lg font-light leading-relaxed mb-10 max-w-2xl mx-auto">
+                限界は、超えるためにある。静寂と緊張感が交錯する極上の空間で、昨日までの自分を超越する瞬間をご体感ください。
+            </p>
+            <a href="#contact" class="inline-block px-10 py-4 bg-gold-gradient text-black font-bold tracking-widest uppercase text-sm rounded-sm hover:opacity-90 transition shadow-[0_0_25px_rgba(212,175,55,0.45)]">
+                特別体験を予約する
+            </a>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 4: SPECIAL SERVICES (4 Cards in 2 Rows / 4:3 / 1200x900)
+         Local filenames: IMG/s01.jpg, IMG/s02.jpg, IMG/s03.jpg, IMG/s04.jpg
+         ================================================================= -->
+    <section id="services" class="py-24 bg-[#0a0a0a] border-t border-[#d4af37]/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="font-luxury text-[#d4af37] tracking-[0.3em] text-xs uppercase">Exclusive Amenities</span>
+                <h2 class="font-luxury text-3xl sm:text-5xl font-bold text-gold-gradient mt-2">VIP SERVICES</h2>
+                <div class="w-24 h-px bg-[#d4af37] mx-auto mt-6"></div>
+            </div>
+
+            <!-- 2 Rows x 2 Columns Grid (4 Cards) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <!-- Service Card 1 -->
+                <div class="gym-card group bg-[#141414] border border-[#d4af37]/20 rounded-sm overflow-hidden shadow-2xl">
+                    <div class="gym-card-img-wrap">
+                        <img src="IMG/s01.jpg" data-fallback="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&h=900&q=90" 
+                             
+                             alt="スパ＆プライベートサウナ" class="gym-card-img">
+                    </div>
+                    <div class="p-8">
+                        <span class="font-luxury text-[#d4af37]/80 text-xs tracking-widest uppercase">01 / Recovery</span>
+                        <h3 class="font-luxury text-2xl text-[#d4af37] font-bold mt-1 mb-3">Luxury Spa & Sauna</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            トレーニング後の疲労回復を極限まで高めるフィンランド式ドライサウナと冷水風呂を完備。静寂のラウンジで至福の整いをご体感いただけます。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="gym-card group bg-[#141414] border border-[#d4af37]/20 rounded-sm overflow-hidden shadow-2xl">
+                    <div class="gym-card-img-wrap">
+                        <img src="IMG/s02.jpg" data-fallback="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1200&h=900&q=90" 
+                             
+                             alt="栄養サポート＆プロテインバー" class="gym-card-img">
+                    </div>
+                    <div class="p-8">
+                        <span class="font-luxury text-[#d4af37]/80 text-xs tracking-widest uppercase">02 / Nutrition</span>
+                        <h3 class="font-luxury text-2xl text-[#d4af37] font-bold mt-1 mb-3">Organic Protein Bar</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            専属管理栄養士が監修したオリジナルプロテインスムージーや低糖質ミールをご提供。体組成データに基づいた最適な栄養補給をサポートします。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="gym-card group bg-[#141414] border border-[#d4af37]/20 rounded-sm overflow-hidden shadow-2xl">
+                    <div class="gym-card-img-wrap">
+                        <img src="IMG/s03.jpg" data-fallback="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&h=900&q=90" 
+                             
+                             alt="ボディケア＆ストレッチ" class="gym-card-img">
+                    </div>
+                    <div class="p-8">
+                        <span class="font-luxury text-[#d4af37]/80 text-xs tracking-widest uppercase">03 / Conditioning</span>
+                        <h3 class="font-luxury text-2xl text-[#d4af37] font-bold mt-1 mb-3">Manual Therapy</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            国家資格を持つトレーナーによるパーソナルストレッチと筋膜リリース。怪我の予防だけでなく、美しい姿勢と可動域の最大化を実現します。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="gym-card group bg-[#141414] border border-[#d4af37]/20 rounded-sm overflow-hidden shadow-2xl">
+                    <div class="gym-card-img-wrap">
+                        <img src="IMG/s04.jpg" data-fallback="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1200&h=900&q=90" 
+                             
+                             alt="スカイプール＆ラウンジ" class="gym-card-img">
+                    </div>
+                    <div class="p-8">
+                        <span class="font-luxury text-[#d4af37]/80 text-xs tracking-widest uppercase">04 / Relaxation</span>
+                        <h3 class="font-luxury text-2xl text-[#d4af37] font-bold mt-1 mb-3">Sky Infinity Pool</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            小倉の街並みを一望する最上階の温水インフィニティプール。ナイトタイムは幻想的なライトアップの中、心身を解き放つスイミングを楽しめます。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 5: POSING & PHYSIQUE (8 Cards in 2 Rows / 4:3 / 1200x900)
+         Local filenames: IMG/pos01.jpg - IMG/pos08.jpg
+         ================================================================= -->
+    <section id="posing" class="py-24 bg-[#0f0f0f] border-t border-[#d4af37]/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="font-luxury text-[#d4af37] tracking-[0.3em] text-xs uppercase">Art of the Body</span>
+                <h2 class="font-luxury text-3xl sm:text-5xl font-bold text-gold-gradient mt-2">POSING &amp; PHYSIQUE</h2>
+                <p class="text-gray-400 text-sm mt-4">鍛え上げられた肉体の美学。究極のシンメトリーとポージングの瞬間。</p>
+                <div class="w-24 h-px bg-[#d4af37] mx-auto mt-6"></div>
+            </div>
+
+            <!-- 1 Row x 4 Columns Grid (Responsive: 1 col mobile, 2 cols tablet, 4 cols desktop) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Posing Card 1 -->
+                <div class="gym-card group bg-[#141414] border border-[#d4af37]/20 rounded-sm overflow-hidden shadow-2xl">
+                    <div class="gym-card-img-wrap">
+                        <img src="IMG/pos01.jpg" data-fallback="https://images.unsplash.com/photo-1583454155184-870a1f63aebc?auto=format&fit=crop&w=1200&h=900&q=90" 
+                             
+                             alt="フロントポーズとシンメトリー" class="gym-card-img">
+                    </div>
+                    <div class="p-6">
+                        <span class="font-luxury text-[#d4af37]/80 text-xs tracking-widest uppercase">01 / Symmetry</span>
+                        <h3 class="font-luxury text-xl text-[#d4af37] font-bold mt-1 mb-2">Front Symmetry Pose</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            肩幅からウエストにかけての逆三角形のラインを際立たせる基本ポージング。左右のバランスと美しいプロポーションを強調します。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Posing Card 2 -->
+                <div class="gym-card group bg-[#141414] border border-[#d4af37]/20 rounded-sm overflow-hidden shadow-2xl">
+                    <div class="gym-card-img-wrap">
+                        <img src="IMG/pos02.jpg" data-fallback="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&w=1200&h=900&q=90" 
+                             
+                             alt="アスレチック・パワーポーズ" class="gym-card-img">
+                    </div>
+                    <div class="p-6">
+                        <span class="font-luxury text-[#d4af37]/80 text-xs tracking-widest uppercase">02 / Strength</span>
+                        <h3 class="font-luxury text-xl text-[#d4af37] font-bold mt-1 mb-2">Athletic Power Pose</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            力強さと機能美が融合したダイナミックなポージング。日々のハードなトレーニングによって培われた筋肉の密度を表現します。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Posing Card 3 -->
+                <div class="gym-card group bg-[#141414] border border-[#d4af37]/20 rounded-sm overflow-hidden shadow-2xl">
+                    <div class="gym-card-img-wrap">
+                        <img src="IMG/pos03.jpg" data-fallback="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=1200&h=900&q=90" 
+                             
+                             alt="エレガント・フィットネスポーズ" class="gym-card-img">
+                    </div>
+                    <div class="p-6">
+                        <span class="font-luxury text-[#d4af37]/80 text-xs tracking-widest uppercase">03 / Elegance</span>
+                        <h3 class="font-luxury text-xl text-[#d4af37] font-bold mt-1 mb-2">Graceful Physique</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            しなやかさと引き締まったラインを魅せるポージング。体幹の安定性と姿勢の美しさが、洗練された佇まいを生み出します。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Posing Card 4 -->
+                <div class="gym-card group bg-[#141414] border border-[#d4af37]/20 rounded-sm overflow-hidden shadow-2xl">
+                    <div class="gym-card-img-wrap">
+                        <img src="IMG/pos04.jpg" data-fallback="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=1200&h=900&q=90" 
+                             
+                             alt="バック＆サイドディフィニション" class="gym-card-img">
+                    </div>
+                    <div class="p-6">
+                        <span class="font-luxury text-[#d4af37]/80 text-xs tracking-widest uppercase">04 / Definition</span>
+                        <h3 class="font-luxury text-xl text-[#d4af37] font-bold mt-1 mb-2">Peak Definition</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            徹底されたボディメイクとポージング指導が生み出す圧倒的な陰影。細部まで計算されたカットとシルエットをご体感ください。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Posing Card 5 -->
+                <div class="gym-card group bg-[#141414] border border-[#d4af37]/20 rounded-sm overflow-hidden shadow-2xl">
+                    <div class="gym-card-img-wrap">
+                        <img src="IMG/pos05.jpg" data-fallback="https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?auto=format&fit=crop&w=1200&h=900&q=90" 
+                             
+                             alt="アッパーボディ・クラシックポーズ" class="gym-card-img">
+                    </div>
+                    <div class="p-6">
+                        <span class="font-luxury text-[#d4af37]/80 text-xs tracking-widest uppercase">05 / Classic</span>
+                        <h3 class="font-luxury text-xl text-[#d4af37] font-bold mt-1 mb-2">Classic Silhouette</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            時代を超えて愛されるクラシカルなボディライン。胸郭の厚みと引き締まった腹筋のコントラストを美しく演出します。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Posing Card 6 -->
+                <div class="gym-card group bg-[#141414] border border-[#d4af37]/20 rounded-sm overflow-hidden shadow-2xl">
+                    <div class="gym-card-img-wrap">
+                        <img src="IMG/pos06.jpg" data-fallback="https://images.unsplash.com/photo-1532384748853-8f54a8f476e2?auto=format&fit=crop&w=1200&h=900&q=90" 
+                             
+                             alt="バックダブルバイセプス" class="gym-card-img">
+                    </div>
+                    <div class="p-6">
+                        <span class="font-luxury text-[#d4af37]/80 text-xs tracking-widest uppercase">06 / Back Line</span>
+                        <h3 class="font-luxury text-xl text-[#d4af37] font-bold mt-1 mb-2">Sculpted Back Pose</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            背中の広がりと立体感を最大限に引き出すバックポージング。細部まで鍛え上げられた僧帽筋・広背筋のディテールが際立ちます。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Posing Card 7 -->
+                <div class="gym-card group bg-[#141414] border border-[#d4af37]/20 rounded-sm overflow-hidden shadow-2xl">
+                    <div class="gym-card-img-wrap">
+                        <img src="IMG/pos07.jpg" data-fallback="https://images.unsplash.com/photo-1518310383802-640c2de311b2?auto=format&fit=crop&w=1200&h=900&q=90" 
+                             
+                             alt="コア＆バランスディフィニション" class="gym-card-img">
+                    </div>
+                    <div class="p-6">
+                        <span class="font-luxury text-[#d4af37]/80 text-xs tracking-widest uppercase">07 / Balance</span>
+                        <h3 class="font-luxury text-xl text-[#d4af37] font-bold mt-1 mb-2">Dynamic Core Pose</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            強靭な体幹と柔軟性が織りなすダイナミックなポージング。静と動の美しさを兼ね備えたアスレチック・ボディを体現します。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Posing Card 8 -->
+                <div class="gym-card group bg-[#141414] border border-[#d4af37]/20 rounded-sm overflow-hidden shadow-2xl">
+                    <div class="gym-card-img-wrap">
+                        <img src="IMG/pos08.jpg" data-fallback="https://images.unsplash.com/photo-1548690312-e3b507d8c110?auto=format&fit=crop&w=1200&h=900&q=90" 
+                             
+                             alt="サイドトライセプス＆フォルム" class="gym-card-img">
+                    </div>
+                    <div class="p-6">
+                        <span class="font-luxury text-[#d4af37]/80 text-xs tracking-widest uppercase">08 / Proportion</span>
+                        <h3 class="font-luxury text-xl text-[#d4af37] font-bold mt-1 mb-2">Side Profile Form</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            横からのシルエットの美しさを追求したサイドポージング。腕・胸・脚の連動性とシャープなカットを際立たせます。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 6: 6-IMAGE SLIDER (Positioned right above the Dark Mode Map)
+         4:3 / 1200x900 | Local filenames: IMG/sl01.jpg - IMG/sl06.jpg
+         ================================================================= -->
+    <section id="highlights-slider" class="py-24 bg-[#0a0a0a] border-t border-[#d4af37]/30 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="font-luxury text-[#d4af37] tracking-[0.3em] text-xs uppercase">Exclusive Moments</span>
+                <h2 class="font-luxury text-3xl sm:text-5xl font-bold text-gold-gradient mt-2">TRAINING SLIDER</h2>
+                <p class="text-gray-400 text-sm mt-4">右から左へエンドレスで流れます（マウスを乗せると一時停止し、カラーに変化します）。</p>
+                <div class="w-24 h-px bg-[#d4af37] mx-auto mt-6"></div>
+            </div>
+
+            <div class="relative">
+                <!-- Slider Viewport -->
+                <div class="overflow-hidden">
+                    <div id="gym-slider-track" class="gym-slider-track -mx-3">
+                        <!-- Slide 1 -->
+                        <div class="gym-slide-item px-3">
+                            <div class="gym-card group bg-[#141414] border border-[#d4af37]/20 rounded-sm overflow-hidden shadow-2xl">
+                                <div class="gym-card-img-wrap">
+                                    <img src="IMG/sl01.jpg" data-fallback="https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&fit=crop&w=1200&h=900&q=90"
+                                          alt="バトルロープトレーニング" class="gym-card-img">
+                                </div>
+                                <div class="p-5">
+                                    <span class="font-luxury text-[#d4af37]/80 text-xs tracking-widest uppercase">Slide 01</span>
+                                    <h3 class="font-luxury text-lg text-[#d4af37] font-bold mt-1">Battle Rope Power</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 2 -->
+                        <div class="gym-slide-item px-3">
+                            <div class="gym-card group bg-[#141414] border border-[#d4af37]/20 rounded-sm overflow-hidden shadow-2xl">
+                                <div class="gym-card-img-wrap">
+                                    <img src="IMG/sl02.jpg" data-fallback="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1200&h=900&q=90"
+                                          alt="パーソナルストレッチ指導" class="gym-card-img">
+                                </div>
+                                <div class="p-5">
+                                    <span class="font-luxury text-[#d4af37]/80 text-xs tracking-widest uppercase">Slide 02</span>
+                                    <h3 class="font-luxury text-lg text-[#d4af37] font-bold mt-1">One-on-One Coaching</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 3 -->
+                        <div class="gym-slide-item px-3">
+                            <div class="gym-card group bg-[#141414] border border-[#d4af37]/20 rounded-sm overflow-hidden shadow-2xl">
+                                <div class="gym-card-img-wrap">
+                                    <img src="IMG/sl03.jpg" data-fallback="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=1200&h=900&q=90"
+                                          alt="ランニングセッション" class="gym-card-img">
+                                </div>
+                                <div class="p-5">
+                                    <span class="font-luxury text-[#d4af37]/80 text-xs tracking-widest uppercase">Slide 03</span>
+                                    <h3 class="font-luxury text-lg text-[#d4af37] font-bold mt-1">Endurance Run</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 4 -->
+                        <div class="gym-slide-item px-3">
+                            <div class="gym-card group bg-[#141414] border border-[#d4af37]/20 rounded-sm overflow-hidden shadow-2xl">
+                                <div class="gym-card-img-wrap">
+                                    <img src="IMG/sl04.jpg" data-fallback="https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?auto=format&fit=crop&w=1200&h=900&q=90"
+                                          alt="ボックスジャンプ＆敏捷性" class="gym-card-img">
+                                </div>
+                                <div class="p-5">
+                                    <span class="font-luxury text-[#d4af37]/80 text-xs tracking-widest uppercase">Slide 04</span>
+                                    <h3 class="font-luxury text-lg text-[#d4af37] font-bold mt-1">Explosive Agility</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 5 -->
+                        <div class="gym-slide-item px-3">
+                            <div class="gym-card group bg-[#141414] border border-[#d4af37]/20 rounded-sm overflow-hidden shadow-2xl">
+                                <div class="gym-card-img-wrap">
+                                    <img src="IMG/sl05.jpg" data-fallback="https://images.unsplash.com/photo-1574680178050-55c6a6a96e0a?auto=format&fit=crop&w=1200&h=900&q=90"
+                                          alt="ケトルベルワークアウト" class="gym-card-img">
+                                </div>
+                                <div class="p-5">
+                                    <span class="font-luxury text-[#d4af37]/80 text-xs tracking-widest uppercase">Slide 05</span>
+                                    <h3 class="font-luxury text-lg text-[#d4af37] font-bold mt-1">ケトルベル・ダイナミクス</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 6 -->
+                        <div class="gym-slide-item px-3">
+                            <div class="gym-card group bg-[#141414] border border-[#d4af37]/20 rounded-sm overflow-hidden shadow-2xl">
+                                <div class="gym-card-img-wrap">
+                                    <img src="IMG/sl06.jpg" data-fallback="https://images.unsplash.com/photo-1546483875-ad9014c88eba?auto=format&fit=crop&w=1200&h=900&q=90"
+                                          alt="コア＆ファンクショナル" class="gym-card-img">
+                                </div>
+                                <div class="p-5">
+                                    <span class="font-luxury text-[#d4af37]/80 text-xs tracking-widest uppercase">Slide 06</span>
+                                    <h3 class="font-luxury text-lg text-[#d4af37] font-bold mt-1">Core Mastery</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 7: 3-IMAGE SEQUENTIAL ANIMATION (Right above Dark Mode Map)
+         4:3 / 1200x900 | Local filenames: IMG/seq01.jpg - IMG/seq03.jpg
+         ================================================================= -->
+    <section id="sequential-showcase" class="py-24 bg-[#0f0f0f] border-t border-[#d4af37]/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="font-luxury text-[#d4af37] tracking-[0.3em] text-xs uppercase">Three-Step Transformation</span>
+                <h2 class="font-luxury text-3xl sm:text-5xl font-bold text-gold-gradient mt-2">THE JOURNEY</h2>
+                <p class="text-gray-400 text-sm mt-4">3枚の画像が同じ場所で順番に切り替わります。</p>
+                <div class="w-24 h-px bg-[#d4af37] mx-auto mt-6"></div>
+            </div>
+
+            <!-- Centered Single Frame for 3 Stacked Sequential Cards -->
+            <div id="seq-stage" class="relative max-w-2xl mx-auto">
+                <!-- Invisible spacer to keep responsive height matching card content -->
+                <div class="invisible pointer-events-none">
+                    <div class="gym-card-img-wrap"></div>
+                    <div class="p-6">
+                        <span class="text-xs">Step 01</span>
+                        <h3 class="text-xl mt-1 mb-2">Assessment &amp; Plan</h3>
+                        <p class="text-sm leading-relaxed">
+                            最新の体組成分析とヒアリングにより、あなたの骨格・生活習慣に合わせた完全オーダーメイドの計画を設計します。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sequential Card 1 -->
+                <div class="seq-card is-active gym-card group bg-[#141414] border border-[#d4af37]/20 rounded-sm overflow-hidden shadow-2xl">
+                    <div class="gym-card-img-wrap">
+                        <img src="IMG/seq01.jpg" data-fallback="https://images.unsplash.com/photo-1571019613914-85f342c6a11e?auto=format&fit=crop&w=1200&h=900&q=90"
+                              alt="カウンセリング＆分析" class="gym-card-img">
+                    </div>
+                    <div class="p-6">
+                        <span class="font-luxury text-[#d4af37]/80 text-xs tracking-widest uppercase">Step 01</span>
+                        <h3 class="font-luxury text-xl text-[#d4af37] font-bold mt-1 mb-2">Assessment &amp; Plan</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            最新の体組成分析とヒアリングにより、あなたの骨格・生活習慣に合わせた完全オーダーメイドの計画を設計します。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sequential Card 2 -->
+                <div class="seq-card gym-card group bg-[#141414] border border-[#d4af37]/20 rounded-sm overflow-hidden shadow-2xl">
+                    <div class="gym-card-img-wrap">
+                        <img src="IMG/seq02.jpg" data-fallback="https://images.unsplash.com/photo-1581009137042-c552e485697a?auto=format&fit=crop&w=1200&h=900&q=90"
+                              alt="集中トレーニング" class="gym-card-img">
+                    </div>
+                    <div class="p-6">
+                        <span class="font-luxury text-[#d4af37]/80 text-xs tracking-widest uppercase">Step 02</span>
+                        <h3 class="font-luxury text-xl text-[#d4af37] font-bold mt-1 mb-2">Focused Training</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            専属トレーナーの緻密なフォーム指導のもと、安全かつ最大限の負荷で眠っていたポテンシャルを引き出します。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sequential Card 3 -->
+                <div class="seq-card gym-card group bg-[#141414] border border-[#d4af37]/20 rounded-sm overflow-hidden shadow-2xl">
+                    <div class="gym-card-img-wrap">
+                        <img src="IMG/seq03.jpg" data-fallback="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1200&h=900&q=90"
+                              alt="理想のコンディション維持" class="gym-card-img">
+                    </div>
+                    <div class="p-6">
+                        <span class="font-luxury text-[#d4af37]/80 text-xs tracking-widest uppercase">Step 03</span>
+                        <h3 class="font-luxury text-xl text-[#d4af37] font-bold mt-1 mb-2">Peak Condition</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            極上のリカバリーと栄養サポートを習慣化し、揺るぎない美しさとパフォーマンスを一生涯キープします。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sequential Dots Indicator -->
+            <div id="seq-dots" class="flex justify-center space-x-3 mt-8">
+                <button class="slider-dot active" aria-label="Step 1"></button>
+                <button class="slider-dot" aria-label="Step 2"></button>
+                <button class="slider-dot" aria-label="Step 3"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         DARK MODE MAP (Positioned right above the Footer)
+         ================================================================= -->
+    <section id="access" class="w-full border-t border-[#d4af37]/40 bg-black">
+        <div class="max-w-7xl mx-auto px-4 py-8 flex flex-col sm:flex-row justify-between items-center">
+            <div>
+                <h2 class="font-luxury text-2xl text-gold-gradient font-bold">LOCATION & ACCESS</h2>
+                <p class="text-[#d4af37] text-sm mt-1">〒802-0001 福岡県北九州市小倉北区浅野 1-1-1 オーレリアタワー 18F</p>
+            </div>
+            <p class="text-gray-400 text-xs mt-2 sm:mt-0">JR小倉駅 新幹線口より徒歩3分（専用バレーパーキング完備）</p>
+        </div>
+        <div class="dark-map-container w-full">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3312.313734525893!2d130.8800547152105!3d33.88672838065127!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3543bf647158074d%3A0x1641964538520025!2z5bCP5YCJ6aeF!5e0!3m2!1sja!2sjp!4v1700000000000!5m2!1sja!2sjp" 
+                title="AURELIA GYMの所在地（福岡県北九州市小倉北区）"
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         GORGEOUS LUXURY FOOTER (Rich Content, All Gold Text)
+         ================================================================= -->
+    <footer id="contact" class="bg-[#050505] border-t-2 border-[#d4af37] pt-20 pb-10 text-[#d4af37]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                
+                <!-- Brand & Philosophy -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <i class="fa-solid fa-crown text-3xl text-gold-gradient"></i>
+                        <span class="font-luxury text-3xl font-bold text-gold-gradient">AURELIA</span>
+                    </div>
+                    <p class="text-sm leading-relaxed text-[#d4af37]/80 mb-6">
+                        「AURELIA GYM」は、単なるフィットネス施設ではありません。肉体を鍛え、精神を研ぎ澄まし、人生そのものの質を高めるための選ばれし者のサンクチュアリです。最新科学とラグジュアリーが融合した空間で、至高のひとときをご提供いたします。
+                    </p>
+                    <div class="flex space-x-4 text-xl">
+                        <a href="#" class="text-[#d4af37] hover:text-white transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="text-[#d4af37] hover:text-white transition"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" class="text-[#d4af37] hover:text-white transition"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="text-[#d4af37] hover:text-white transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+
+                <!-- Navigation & Membership -->
+                <div>
+                    <h4 class="font-luxury text-lg font-bold tracking-widest uppercase mb-6 border-b border-[#d4af37]/40 pb-2">
+                        Membership & Guide
+                    </h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#facilities" class="footer-link"><i class="fa-solid fa-angle-right mr-2"></i>施設・設備のご案内</a></li>
+                        <li><a href="#programs" class="footer-link"><i class="fa-solid fa-angle-right mr-2"></i>トレーニングプログラム</a></li>
+                        <li><a href="#gallery" class="footer-link"><i class="fa-solid fa-angle-right mr-2"></i>フォトギャラリー</a></li>
+                        <li><a href="#" class="footer-link"><i class="fa-solid fa-angle-right mr-2"></i>エグゼクティブ会員プラン</a></li>
+                        <li><a href="#" class="footer-link"><i class="fa-solid fa-angle-right mr-2"></i>パーソナル専属契約について</a></li>
+                        <li><a href="#" class="footer-link"><i class="fa-solid fa-angle-right mr-2"></i>無料見学・カウンセリング予約</a></li>
+                        <li><a href="#" class="footer-link"><i class="fa-solid fa-angle-right mr-2"></i>よくあるご質問 (FAQ)</a></li>
+                    </ul>
+                </div>
+
+                <!-- Hours & Concierge -->
+                <div>
+                    <h4 class="font-luxury text-lg font-bold tracking-widest uppercase mb-6 border-b border-[#d4af37]/40 pb-2">
+                        Hours & Concierge
+                    </h4>
+                    <ul class="space-y-3 text-sm text-[#d4af37]/90">
+                        <li><strong class="block text-[#fcf6ba]">平日 / Weekdays</strong> 06:00 AM – 11:00 PM</li>
+                        <li><strong class="block text-[#fcf6ba]">土曜・日曜・祝日 / Weekends</strong> 07:00 AM – 10:00 PM</li>
+                        <li><strong class="block text-[#fcf6ba]">休館日 / Closed</strong> 毎月第3水曜日・年末年始</li>
+                        <li class="pt-3"><strong class="block text-[#fcf6ba]">お電話でのお問い合わせ</strong> <span class="font-luxury text-lg">093-000-0000</span></li>
+                        <li><strong class="block text-[#fcf6ba]">コンシェルジュ直通メール</strong> concierge@aurelia-gym.jp</li>
+                    </ul>
+                </div>
+
+                <!-- Local File Mapping Guide / Newsletter -->
+                <div>
+                    <h4 class="font-luxury text-lg font-bold tracking-widest uppercase mb-6 border-b border-[#d4af37]/40 pb-2">
+                        VIP Newsletter
+                    </h4>
+                    <p class="text-sm text-[#d4af37]/80 mb-4 leading-relaxed">
+                        最新のトレーニング理論、限定ワークショップ、栄養学セミナーのご案内をVIP会員様へ先行配信いたします。
+                    </p>
+                    <form id="newsletter-form" class="flex flex-col space-y-3">
+                        <label for="newsletter-email" class="sr-only">メールアドレス</label>
+                        <input id="newsletter-email" type="email" placeholder="メールアドレスを入力" required
+                               class="bg-black border border-[#d4af37]/60 px-4 py-3 text-sm text-[#fcf6ba] placeholder-[#d4af37]/50 focus:outline-none focus:border-[#fcf6ba] rounded-sm">
+                        <button type="submit" class="bg-gold-gradient text-black font-bold py-3 text-sm tracking-widest uppercase rounded-sm hover:opacity-90 transition">
+                            登録する
+                        </button>
+                    </form>
+                    <p id="newsletter-msg" class="text-xs text-[#fcf6ba] mt-3 hidden">ご登録ありがとうございます。VIPニュースレターをお届けいたします。</p>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="border-t border-[#d4af37]/30 pt-8 flex flex-col md:flex-row justify-between items-center text-xs tracking-wider">
+                <p class="text-[#d4af37]">
+                    &copy; 2026 AURELIA GYM. All Rights Reserved. Designed with Luxury & Precision.
+                </p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-[#d4af37] hover:text-white transition">プライバシーポリシー</a>
+                    <a href="#" class="text-[#d4af37] hover:text-white transition">利用規約</a>
+                    <a href="#" class="text-[#d4af37] hover:text-white transition">特定商取引法に基づく表記</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js" defer></script>
+</body>
+</html>
